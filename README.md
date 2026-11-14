@@ -25,7 +25,7 @@
 
 ### 免责声明
 
-本软件仅供中华古典诗词的学习、赏析与娱乐，不含任何占卜、预测、迷信内容，亦不用于商业用途。所载诗句、译文与解读均整理自公开文献，仅供参考，可能存在疏漏，欢迎指正。
+本软件仅供中华古典诗词的学习、赏析与娱乐，不含任何占卜、预测、迷信内容。代码以 MIT 许可发布（见 LICENSE）；所载诗句属公共领域，译文与解读整理自公开文献，版权归作者，转载注明出处。内容仅供参考，可能存在疏漏，欢迎指正。
 
 ### 技术说明
 
@@ -52,7 +52,7 @@ Feihua Ling is an ancient Chinese drinking game, named after Han Hong's poem "Sp
 
 ### Disclaimer
 
-This software is for the study, appreciation and enjoyment of classical Chinese poetry only. It contains no divination, prediction or superstition, and is not for commercial use. Verses, translations and notes are compiled from public sources for reference and may contain errors.
+This software is for the study, appreciation and enjoyment of classical Chinese poetry only. It contains no divination, prediction or superstition. Code released under the MIT License (see LICENSE); the poems are public domain, while translations and notes are the author's copyright — credit the source when republishing. Compiled from public sources; may contain errors.
 
 ### Technical notes
 
