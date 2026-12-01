@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>飞花令 · PetalVerse</title>
-<meta name="description" content="飞花令 PetalVerse：24 个高频令字、318 句经典诗词。既能赏句——点令字看诗句全篇与解读；也能对句——给出上句，从四句中挑出原诗下一句，每局最多十句，不计时不扣分。">
 <style>
 :root{
   --bg:#f2e6cd; --card:#faf0dc; --ink:#3e2f1d; --gold:#7a5c1e; --line:#b8914f;
@@ -28,12 +28,6 @@ h1 .en{font-size:13px; letter-spacing:2px; color:var(--muted); display:block; fo
 .toolbar button{background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:20px; padding:5px 14px; font-size:13px; cursor:pointer; font-family:inherit; transition:all .2s;}
 .toolbar button:hover{border-color:var(--gold); color:var(--gold);}
 .chips{display:flex; flex-wrap:wrap; gap:9px; margin:18px 0 24px;}
-@media (max-width:640px){
-  body[data-mode="play"] .chips{flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:8px; padding-bottom:8px; scrollbar-width:thin}
-  body[data-mode="play"] .chip{flex:0 0 auto; min-width:46px; padding:7px 4px}
-}
-.chip.off{opacity:.4}
-#spSkip{display:block; margin-top:26px; font-size:12px; letter-spacing:2px; color:#b09a6c; font-style:normal}
 .chip{min-width:52px; text-align:center; padding:8px 6px; border-radius:10px; background:var(--chip); color:var(--chip-ink); border:1px solid var(--line); font-size:22px; cursor:pointer; transition:all .18s; font-family:inherit; line-height:1.2;}
 .chip small{display:block; font-size:9px; letter-spacing:1px; color:var(--muted); font-family:Georgia,serif;}
 .chip:hover{transform:translateY(-2px); border-color:var(--gold);}
@@ -75,139 +69,75 @@ footer a{color:var(--gold); text-decoration:none;}
 .modal .meta{text-align:center; color:var(--muted); font-size:13px; margin-bottom:14px;}
 .modal .en{font-size:14px; font-style:italic; color:var(--gold); text-align:center; margin-bottom:14px; font-family:Georgia,serif;}
 .modal .note{font-size:14px; color:var(--ink); border-top:1px dashed var(--line); padding-top:12px;}
-/* 开屏：纯 CSS 内联，无外部图片，永不 404 */
+/* 开屏：纯代码绘制，不用位图（原 AI 海报带水印，且久留 9 秒太长） */
 #splash{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 38%,#fffaf0 0%,#f2e6cd 45%,#e6d3ae 100%);
-  animation:splashFade 2.1s ease forwards;cursor:pointer}
-#splash .sp-in{text-align:center;animation:spIn .9s ease both}
-#splash b{display:block;font-size:64px;letter-spacing:16px;color:#7a5c1e;font-weight:600;
-  text-shadow:0 2px 18px rgba(122,92,30,.18);padding-left:16px}
-#splash span{display:block;margin-top:14px;font-size:14px;letter-spacing:8px;color:#a08752;padding-left:8px}
-#splash::after{content:"";position:absolute;left:50%;top:58%;width:120px;height:1px;
-  background:linear-gradient(90deg,transparent,#b8914f,transparent);transform:translateX(-50%)}
-@keyframes spIn{0%{opacity:0;transform:translateY(14px) scale(.96)}100%{opacity:1;transform:none}}
-@keyframes splashFade{0%{opacity:1}86%{opacity:1}100%{opacity:0;visibility:hidden}}
-[data-theme="dark"] #splash{background:radial-gradient(circle at 50% 38%,#1a1a34 0%,#0d0d1a 60%,#07070f 100%)}
-[data-theme="dark"] #splash b{color:#e8c46a;text-shadow:0 2px 24px rgba(232,196,106,.25)}
-[data-theme="dark"] #splash span{color:#8a7a52}
-
-/* ── 模式切换 ── */
-.modes{display:flex;gap:10px;margin-bottom:18px}
-.mode{flex:1;padding:11px 0;border-radius:11px;border:1px solid var(--line);background:var(--card);
-  color:var(--muted);font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer;transition:all .18s}
-.mode:hover{border-color:var(--gold);color:var(--gold)}
-.mode.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 14px rgba(156,43,43,.22)}
-[data-theme="dark"] .mode.on{color:#0d0d1a}
-
-/* ── 对句玩法 ── */
-.gbar{display:flex;align-items:center;gap:14px;margin:2px 0 16px}
-.gch{width:62px;height:62px;flex:0 0 62px;border-radius:14px;background:var(--accent);color:#fff;
-  font-size:34px;display:flex;align-items:center;justify-content:center;font-weight:600;
-  box-shadow:0 4px 16px rgba(156,43,43,.25)}
-[data-theme="dark"] .gch{color:#0d0d1a}
-.gmeta{font-size:13px;color:var(--muted);letter-spacing:1px;line-height:1.9}
-.gmeta b{color:var(--gold);font-size:15px}
-.gup{font-size:23px;letter-spacing:2px;text-align:center;padding:22px 16px;border-radius:12px;
-  background:var(--chip);border:1px solid var(--line);color:var(--ink);line-height:1.9;margin-bottom:16px}
-.gup em{font-style:normal;color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent);padding:0 1px}
-[data-theme="dark"] .gup em{color:#ffd700;border-color:#ffd700}
-.gopts{display:grid;gap:10px}
-.gopt{text-align:left;padding:13px 16px;border-radius:11px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;letter-spacing:1px;
-  cursor:pointer;transition:all .16s;line-height:1.7}
-.gopt:hover:not(:disabled){border-color:var(--gold);transform:translateX(3px)}
-.gopt:disabled{cursor:default}
-.gopt.ok{background:#e8f5e9;border-color:#4caf7d;color:#1f5c3c}
-.gopt.no{background:#fdecea;border-color:#d98a80;color:#8d2f22}
-[data-theme="dark"] .gopt.ok{background:#12301f;border-color:#4caf7d;color:#9be3b6}
-[data-theme="dark"] .gopt.no{background:#331512;border-color:#d98a80;color:#f0b3aa}
-.gfeed{margin-top:14px;font-size:14px;line-height:1.85;color:var(--muted);min-height:24px;letter-spacing:.5px}
-.gfeed b{color:var(--gold)}
-.gfoot{display:flex;gap:10px;margin-top:18px}
-.gfoot .btn{flex:1;justify-content:center}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);opacity:.78}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold);opacity:1}
-.btn:disabled{opacity:.42;cursor:not-allowed}
-.gend{text-align:center;padding:10px 0 4px}
-.gend .big{font-size:46px;color:var(--gold);letter-spacing:4px;margin-bottom:6px}
-.gend .cmt{font-size:15px;color:var(--ink);letter-spacing:1px;margin-bottom:4px}
-.gend .sig{font-size:12px;color:var(--muted);letter-spacing:2px}
-.rvwrap{margin:16px 0 2px;text-align:left;border-top:1px solid var(--line);padding-top:14px}
-.rvhd{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:2px;color:var(--muted);margin-bottom:9px}
-.rvhd .rvsub{letter-spacing:.5px;opacity:.72;font-size:11.5px}
-.rv{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px;cursor:pointer}
-.rv:hover{border-color:var(--gold)}
-.rv.no{border-color:#4d2a26}
-.rvx{font-size:14.5px;line-height:1.7;color:var(--ink);letter-spacing:.5px}
-.rvx .n{color:var(--muted);font-size:11.5px;margin-right:6px}
-.rvy{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:2px}
-.rvy s{color:#c98a80;text-decoration:line-through}
-.rvy b{color:var(--gold);font-weight:400}
-.rv.ok .rvy b{color:#7fbf9a}
-.rvsr{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:2px;letter-spacing:.5px}
-.fitem{cursor:pointer;border-bottom:1px dashed var(--line)}
-.fitem:hover{color:var(--gold);border-bottom-color:var(--gold)}
-@media (max-width:520px){#splash b{font-size:44px;letter-spacing:10px}.gup{font-size:19px;padding:18px 12px}}
+  background:radial-gradient(120% 80% at 50% 30%, #fbf3e0 0%, #f2e6cd 55%, #e8d8b8 100%);
+  animation:splashFade 2.6s ease forwards;}
+#splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:22px;}
+#splash .sp-title{writing-mode:vertical-rl;font-size:54px;letter-spacing:16px;color:#7a5c1e;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);animation:spRise 1.1s cubic-bezier(.22,.9,.3,1) both;}
+#splash .sp-line{width:1px;height:54px;background:linear-gradient(#c2a068,transparent);}
+#splash .sp-verse{font-size:19px;letter-spacing:5px;color:#8a744d;animation:spRise 1.2s .15s cubic-bezier(.22,.9,.3,1) both;}
+#splash .sp-sub{font-size:12px;letter-spacing:4px;color:#a8966f;font-family:Georgia,serif;animation:spRise 1.2s .3s cubic-bezier(.22,.9,.3,1) both;}
+@keyframes spRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes splashFade{0%{opacity:1}62%{opacity:1}100%{opacity:0;visibility:hidden}}
+/* 进度条 · 今日一令 · 存图 */
+.stats{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); letter-spacing:1px; margin:-10px 0 18px; padding:0 2px; font-family:Georgia,"KaiTi",serif;}
+.stats b{color:var(--gold); font-weight:600;}
+.today{background:var(--gold); color:var(--card); border:1px solid var(--gold); border-radius:22px; padding:8px 20px; font-size:14px; cursor:pointer; font-family:inherit; letter-spacing:1px; transition:opacity .2s; font-weight:600;}
+.today:hover{opacity:.85;}
+#btnFav{background:transparent; color:var(--gold); border:1px solid var(--line);}
+#btnFav:hover{background:var(--chip); opacity:1;}
+.modal .acts{display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;}
+.modal .acts .btn{padding:9px 22px;}
+.modal .acts .ghost{background:transparent; color:var(--gold); border:1px solid var(--line);}
+.modal .acts .ghost:hover{border-color:var(--gold);}
+/* 卡片预览层 */
+#cardWrap{position:fixed; inset:0; background:rgba(20,14,6,.82); z-index:400; display:none; align-items:center; justify-content:center; padding:18px; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);}
+#cardWrap.show{display:flex;}
+#cardWrap .cw{max-width:92vw; max-height:92vh; display:flex; flex-direction:column; gap:12px; align-items:center;}
+#cardWrap img{max-width:100%; max-height:76vh; border-radius:8px; box-shadow:0 12px 40px rgba(0,0,0,.5);}
+#cardWrap .tip{color:#f0e6d2; font-size:13px; letter-spacing:1px; text-align:center; line-height:1.6;}
+#cardWrap .cbtns{display:flex; gap:12px;}
+#cardWrap button{border-radius:20px; padding:9px 22px; font-size:14px; font-family:inherit; cursor:pointer; border:1px solid #b8914f; background:transparent; color:#f0e6d2; letter-spacing:1px;}
+#cardWrap button.solid{background:#9c2b2b; border-color:#9c2b2b; color:#fff;}
+.ver{font-size:11px; color:var(--muted); letter-spacing:1px; margin-top:6px; font-family:Georgia,serif; opacity:.75;}
 </style>
-<!-- SEO: 2026-11-14 补 -->
-<link rel="canonical" href="https://podcatcher962.github.io/PetalVerse/">
-<meta property="og:url" content="https://podcatcher962.github.io/PetalVerse/">
-<meta property="og:site_name" content="兰斋丛编">
-<meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"飞花令","alternateName":"PetalVerse","url":"https://podcatcher962.github.io/PetalVerse/","description":"飞花令 PetalVerse：24 个高频令字、318 句经典诗词。既能赏句——点令字看诗句全篇与解读；也能对句——给出上句，从四句中挑出原诗下一句，每局最多十句，不计时不扣分。","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Person","name":"永远的兰兰","alternateName":"Lanlan Eternal"},"isPartOf":{"@type":"WebSite","name":"兰斋丛编","url":"https://podcatcher962.github.io/"}}</script>
-<meta name="robots" content="index,follow,max-snippet:-1">
 </head>
 <body data-theme="light">
-<noscript><div style="max-width:720px;margin:24px auto;padding:16px;line-height:1.9"><h2>飞花令</h2><p>飞花令 PetalVerse：24 个高频令字、318 句经典诗词。既能赏句——点令字看诗句全篇与解读；也能对句——给出上句，从四句中挑出原诗下一句，每局最多十句，不计时不扣分。</p><p>这是「兰斋丛编」里的一个网页小工具，作者 永远的兰兰。点开即用：不用安装、不用注册，数据只在你的浏览器里处理、不上传。请开启 JavaScript 后刷新查看完整功能。</p></div></noscript>
-
-<div id="splash"><div class="sp-in"><b>飞花令</b><span>一字飞花 · 满目诗情</span><i id="spSkip">轻触任意处继续</i></div></div>
+<div id="splash">
+  <div class="sp-in">
+    <div class="sp-title">飞花令</div>
+    <div class="sp-line"></div>
+    <div class="sp-verse">春城无处不飞花</div>
+    <div class="sp-sub">PETAL VERSE · LANLAN ETERNAL</div>
+  </div>
+</div>
+<audio id="bgm" loop src="audio/petalverse.mp3"></audio>
 <div class="wrap">
   <header>
     <h1>飞花令<span class="en">PETAL VERSE</span></h1>
     <div class="toolbar">
       <button id="btnTheme" onclick="toggleTheme()">🌙 暗色</button>
-      <button id="btnSound" onclick="toggleSound()" title="音效开关">♪ 音效</button>
+      <button id="btnSound" onclick="toggleSound()" title="背景音乐">♪ 音乐</button>
       <button id="btnLang" onclick="toggleLang()">EN</button>
     </div>
   </header>
   <div class="sub" id="subtitle">一字飞花，满目诗情</div>
 
-  <div class="modes" id="modes">
-    <button class="mode on" data-m="read" onclick="switchMode('read')">📖 赏句</button>
-    <button class="mode" data-m="play" onclick="switchMode('play')">🎋 对句</button>
-  </div>
-
   <div class="chips" id="chips"></div>
+  <div class="stats"><span id="statLine">—</span><span id="statDate"></span></div>
 
-  <div class="panel" id="paneRead">
+  <div class="panel">
     <h2 id="ptitle">选一个令字</h2>
     <div class="hint" id="phint">点击上方令字，展开含该字的经典诗句；再点诗句可看完整解读</div>
     <div class="randbar">
+      <button class="today" id="btnToday" onclick="dailyPick()">今日一令</button>
       <button class="btn" id="btnRand" onclick="randomPick()">随机一句</button>
       <button class="btn" id="btnFav" onclick="toggleFavList()">我的收藏</button>
     </div>
-    <div class="spot" id="spot">点下面「随机一句」抽一句</div>
+    <div class="spot" id="spot">—</div>
     <ul class="plist" id="plist"></ul>
-  </div>
-
-  <div class="panel" id="panePlay" style="display:none">
-    <h2 id="gTitle">飞花令 · 对句</h2>
-    <div class="hint" id="gHint">看清令字与上句，从四句中挑出原诗的下一句；不必计时，慢慢想。</div>
-    <div class="gbar">
-      <div class="gch" id="gCh">花</div>
-      <div class="gmeta">
-        <div id="gLine">第 <b id="gProg">1</b> 句 / 共 <b id="gTot">10</b> 句</div>
-        <div id="gScoreLine">已接 <b id="gScore">0</b> 句花令</div>
-      </div>
-    </div>
-    <div class="gup" id="gUp">——</div>
-    <div class="gopts" id="gOpts"></div>
-    <div class="gfeed" id="gFeed"></div>
-    <div class="gfoot">
-      <button class="btn ghost" id="gNew" onclick="newRound()">换一局</button>
-      <button class="btn" id="gNext" onclick="nextTurn()" disabled>下一句</button>
-    </div>
   </div>
 
   <div class="panel">
@@ -221,11 +151,19 @@ footer a{color:var(--gold); text-decoration:none;}
 
   <footer>
     <div class="sisters"><span id="sisterLabel">姊妹工具</span> ·
-      <a target="_blank" rel="noopener" href="https://podcatcher962.github.io/xianidle/">拾闲</a> ·
-      <a target="_blank" rel="noopener" href="https://podcatcher962.github.io/XianReverie/">闲坐</a> ·
-      <a target="_blank" rel="noopener" href="https://podcatcher962.github.io/GentleJoy/">清欢</a>
+      <a href="https://podcatcher962.github.io/JianMirror/">见素</a> ·
+      <a href="https://podcatcher962.github.io/QiGlow/">拾奇</a> ·
+      <a href="https://podcatcher962.github.io/ChenMirror/">澄怀</a> ·
+      <a href="https://podcatcher962.github.io/GentleJoy/">清欢</a> ·
+      <a href="https://podcatcher962.github.io/YuguTether/">与古为徒</a> ·
+      <a href="https://podcatcher962.github.io/XianReverie/">闲坐</a> ·
+      <a href="https://podcatcher962.github.io/PixelBaZi/">像素命盘</a> ·
+      <a href="https://podcatcher962.github.io/IChing/">六爻</a> ·
+      <a href="https://podcatcher962.github.io/ZiOracle/">测字</a> ·
+      <a href="https://podcatcher962.github.io/AvalokitaOracle/">灵签</a>
     </div>
-    <div>飞花令 PetalVerse v2.8 · 永远的兰兰 · Lanlan Eternal</div>
+    <div>永远的兰兰 · Lanlan Eternal</div>
+    <div class="ver">v1.1.0 · 纯本地，不联网</div>
   </footer>
 </div>
 
@@ -236,6 +174,21 @@ footer a{color:var(--gold); text-decoration:none;}
     <div class="meta" id="mMeta"></div>
     <div class="en" id="mEn"></div>
     <div class="note" id="mNote"></div>
+    <div class="acts">
+      <button class="btn" id="mSave" onclick="saveCard()">存成一张图</button>
+      <button class="ghost" id="mStar" onclick="starCur()">收藏这句</button>
+    </div>
+  </div>
+</div>
+
+<div id="cardWrap">
+  <div class="cw">
+    <img id="cardImg" alt="诗句卡片">
+    <div class="tip" id="cardTip">手机上长按图片保存 · 电脑点「下载」</div>
+    <div class="cbtns">
+      <button class="solid" id="cardDl" onclick="downloadCard()">下载</button>
+      <button onclick="closeCard()">关闭</button>
+    </div>
   </div>
 </div>
 
@@ -591,32 +544,32 @@ let theme=localStorage.getItem("feihua_theme")||"light";
 
 const I18N={
  zh:{subtitle:"一字飞花，满目诗情",ptitle:"选一个令字",phint:"点击上方令字，展开含该字的经典诗句；再点诗句可看完整解读",
-     rand:"随机一句",fav:"我的收藏",pick:"挑一个令字",empty:"点「随机一句」抽一句",noFav:"还没有收藏的诗句",favs:"收藏的诗句",
-     useTitle:"使用说明",discTitle:"免责声明",aboutTitle:"关于",
+     rand:"随机一句",fav:"我的收藏",pick:"挑一个令字",empty:"—",noFav:"还没有收藏的诗句",favs:"收藏的诗句",
+     today:"今日一令",save:"存成一张图",starIt:"收藏这句",starred:"已收藏",dl:"下载",tip:"手机上长按图片保存 · 电脑点「下载」",useTitle:"使用说明",discTitle:"免责声明",aboutTitle:"关于",
      use:`<p>飞花令是中国古代酒令之一，源出唐代韩翃《寒食》：「春城无处不飞花」。</p>
-       <h3>两种玩法</h3>
-       <ul><li><b>赏句</b>：点上方任一令字，展开含该字的经典诗句；点诗句可看全诗、英译与解读，点 ★ 收藏。</li>
-       <li><b>对句</b>：抽一个令字，系统给出上句，你从四句里挑出原诗的下一句。每局最多十句，不计时、不扣分，答错会告诉你原句与出处；一局打完会列出每一句的对错与原诗，点一行即可展开。个别令字（如愁、家）可用的对句本来就少，一局就是几句，不是提前结束；遇到上句里没有令字的题，接的句子照样要含令字。</li></ul>
-       <h3>三步上手</h3><ul><li>① 点顶部「🎋 对句」</li><li>② 看令字与上句，选一句</li><li>③ 点「下一句」继续，或「换一局」换令字</li></ul>
-       <h3>其他</h3><ul><li>「🎋 对句」下点任一令字 → 直接指定该字开局（局中切换会先问一句，免得误触清零）</li><li>右上「EN」切换中英，「🌙」切换明暗，「♪」开关音效</li></ul>`,
+       <h3>玩法</h3><ul><li>选一个「令字」</li><li>看含该字的经典诗句</li><li>轮流说出含令字的诗句，不可重复，接不上者饮一杯</li></ul>
+       <h3>操作</h3><ul><li>点上方令字 → 切换诗句库</li><li>点某句诗 → 查看全诗与解读</li><li>「今日一令」→ 每天一句，按日期轮换</li><li>「随机一句」→ 抽取一句</li><li>「存成一张图」→ 整首诗存成竖版卡片（1080×1440），可直接发小红书</li><li>点 ★ → 收藏喜欢的诗句</li></ul>`,
      disc:`<p>本软件仅供中华古典诗词的学习、赏析与娱乐。</p>
        <p>所载诗句、译文与解读均整理自公开文献，仅供参考，可能存在疏漏，欢迎指正。</p>
        <p>本软件不含任何占卜、预测、迷信内容，亦不用于商业用途。</p>`,
      about:`<p><b>飞花令 PetalVerse</b> —— 一字飞花，满目诗情。</p>
        <p>收录二十四个高频令字、三百余句经典诗词，带你重温古人行令雅趣。</p>
+       <p>v1.1.0 新增：诗句竖版卡片导出（1080×1440）、今日一令、已读进度。</p>
+       <p>单文件网页，纯本地运行，不联网、不注册、不上传任何数据。</p>
        <p>作者：永远的兰兰 · Lanlan Eternal</p>`,sister:"姊妹工具"},
  en:{subtitle:"One word, a thousand verses",ptitle:"Pick a keyword",phint:"Tap a keyword to reveal classic verses; tap a verse for its full reading",
-     rand:"Random",fav:"Favorites",pick:"Choose a character",empty:"Tap Random to draw a verse",noFav:"No favorites yet",favs:"Favorites",
-     useTitle:"How to use",discTitle:"Disclaimer",aboutTitle:"About",
+     rand:"Random",fav:"Favorites",pick:"Choose a character",empty:"—",noFav:"No favorites yet",favs:"Favorites",
+     today:"Today's word",save:"Save as image",starIt:"Save this verse",starred:"Saved",dl:"Download",tip:"Long-press the image to save on mobile · tap Download on desktop",useTitle:"How to use",discTitle:"Disclaimer",aboutTitle:"About",
      use:`<p>Feihua Ling is an ancient Chinese drinking game, named after Han Hong's poem: "Spring city, nowhere without flying flowers."</p>
-       <h3>Two modes</h3><ul><li><b>Read</b>: tap a keyword to list classic verses containing it; tap a verse for the full poem, translation and notes.</li>
-       <li><b>Match</b>: a keyword is drawn, you are given the first line, and you pick the original second line out of four. Up to ten rounds, no timer, no penalty. When the round ends you get a review of every line — right or wrong, with its source; tap one to open the poem. A few keywords (愁, 家) simply have fewer matching lines, so that round is shorter — and when the given line lacks the keyword, the answer still must contain it.</li></ul>
-       <h3>Quick start</h3><ul><li>1. Tap "🎋 Match" at the top</li><li>2. Read the keyword and first line, pick one</li><li>3. "Next" for the next line, "New round" for a new keyword (asking first if a round is in progress)</li></ul>`,
+       <h3>Rules</h3><ul><li>Pick a keyword</li><li>Read classic verses containing it</li><li>Take turns quoting verses with the keyword, no repeats</li></ul>
+       <h3>Tips</h3><ul><li>Tap a keyword to switch the verse list</li><li>Tap a verse to read the full poem and notes</li><li>"Random" draws a verse</li><li>Tap ★ to save favorites</li></ul>`,
      disc:`<p>This app is for the study, appreciation and enjoyment of classical Chinese poetry only.</p>
        <p>Verses, translations and notes are compiled from public sources for reference and may contain errors.</p>
        <p>It contains no divination, fortune-telling or superstition, and is not for commercial use.</p>`,
      about:`<p><b>PetalVerse (Feihua Ling)</b> — one word, a thousand verses.</p>
        <p>A collection of twenty-four keywords and over three hundred classic verses.</p>
+       <p>v1.1.0 adds: vertical verse cards (1080×1440), Today's word, reading progress.</p>
+       <p>A single-file web app. Runs entirely offline — no network, no account, no data uploaded.</p>
        <p>By Lanlan Eternal</p>`,sister:"Sister tools"}
 };
 
@@ -624,44 +577,22 @@ function $(id){return document.getElementById(id);}
 function tr(k){return I18N[lang][k];}
 
 function renderChips(){
-  const c=$("chips"); c.innerHTML=""; var hit=null;
+  const c=$("chips"); c.innerHTML="";
   FEIHUA.forEach(function(x){
     const d=document.createElement("div");
-    var active = (MODE==="play") ? gCh : (cur && cur.ch);   // 对句模式下高亮跟当前令字走
-    d.className="chip"+(active===x.ch?" on":"");
+    d.className="chip"+(cur&&cur.ch===x.ch?" on":"");
     d.innerHTML=x.ch+"<small>"+x.en+"</small>";
     d.onclick=function(){select(x);};
     c.appendChild(d);
-    if(active===x.ch) hit=d;
   });
-  /* 窄屏令字墙是单行横滑，不把高亮滚进视野等于「高亮做了但看不见」 */
-  if(hit){
-    var br=c.getBoundingClientRect(), dr=hit.getBoundingClientRect();
-    if(c.scrollWidth > c.clientWidth + 1){
-      c.scrollLeft += (dr.left - br.left) - (br.width - dr.width) / 2;
-    }
-  }
 }
-/* 局中误触令字墙会把已接的分数静默清零：窄屏令字墙是单行横滑，滑一下就点错。
-   先问一句，不确认就不动。 */
-function restartGuard(fn){
-  if(MODE==="play" && gCur && gIdx > 0){
-    var msg = lang==="en"
-      ? "This round: " + gIdx + " of " + gTotal + " answered, " + gRight + " right.\nStarting again will clear it."
-      : "本局已答 " + gIdx + " / " + gTotal + " 句，答对 " + gRight + " 句。\n重开会清零，继续吗？";
-    if(!window.confirm(msg)) return;
-  }
-  fn();
-}
-function newRound(){ restartGuard(function(){ startGame(); }); }
 function select(x){
-  if(MODE==="play"){ restartGuard(function(){ startGame(x.ch); }); return; }
   cur=x;
   renderChips();
   $("ptitle").textContent=tr("ptitle")+" · "+x.ch;
-  $("phint").textContent=x.poems.length+" "+(lang==="zh"?"句含「":"verses with \"")+x.ch+(lang==="zh"?"」· 点诗句看全诗与解读":"\" · tap a verse for the full reading");
+  $("phint").textContent=x.poems.length+" "+(lang==="zh"?"句含「":"verses with \"")+x.ch+(lang==="zh"?"」的经典诗句":"\"");
   renderList(x);
-  spState="empty"; $("spot").textContent=tr("empty");
+  $("spot").textContent=tr("empty");
 }
 function renderList(x){
   const ul=$("plist"); ul.innerHTML="";
@@ -677,11 +608,14 @@ function renderList(x){
     ul.appendChild(li);
   });
 }
+let curPoem=null;
 function openModal(p){
+  curPoem=p;
   $("mFull").textContent=p.F;
   $("mMeta").textContent="—— "+p.A+"《"+p.T+"》";
   $("mEn").textContent=p.E;
   $("mNote").textContent=p.N;
+  if(cur){markRead(cur.ch+"|"+p.L);syncStarBtn();}
   $("modal").classList.add("show");
 }
 function closeModal(){
@@ -696,86 +630,41 @@ function star(el){
   else{fav.push(k); el.classList.add("on");}
   localStorage.setItem("feihua_fav",JSON.stringify(fav));
 }
-/* 赏句区那句提示的状态：empty / noFav / favs 是界面文案，line 是抽到的那首诗
-   （line 有现成英译 p.E，切语言应该跟着换，不然英文模式下会停在中文） */
-var spState="empty", spPoem=null;
-function refreshSpot(){
-  if(spState==="empty"){ $("spot").textContent=tr("empty"); }
-  else if(spState==="noFav"){ $("spot").textContent=tr("noFav"); }
-  else if(spState==="favs"){
-    /* 以前拼成一串纯文本，点不动；现在每句都能点开原诗 */
-    const list=fav.map(function(k){
-      const a=k.split("|");
-      return '<span class="fitem" data-k="'+esc(k)+'">「'+esc(a[1])+'」</span>';
-    }).join(" · ");
-    $("spot").innerHTML=tr("favs")+(lang==="en"?" · ":"：")+list;
-    var it=$("spot").querySelectorAll(".fitem");
-    for(var fi=0;fi<it.length;fi++){
-      it[fi].onclick=function(){
-        var a=this.getAttribute("data-k").split("|"), p=findPoemByLine(a[0],a[1]);
-        if(p) openModal(p);
-      };
-    }
-  }else if(spState==="line" && spPoem){
-    $("spot").innerHTML=(lang==="en"?spPoem.E:spPoem.L)+'<span class="who">—— '+spPoem.A+' '+spPoem.T+'</span>';
-  }
-}
 function randomPick(){
   if(!cur){return;}
   const p=cur.poems[Math.floor(Math.random()*cur.poems.length)];
-  spState="line"; spPoem=p;
   $("spot").innerHTML=(lang==="en"?p.E:p.L)+'<span class="who">—— '+p.A+' '+p.T+'</span>';
 }
 function toggleFavList(){
-  if(!fav.length){ spState="noFav"; $("spot").textContent=tr("noFav"); return; }
-  spState="favs"; refreshSpot();
-}
-/* 主题按钮的文案：以前只在 init / toggleTheme 里写，切 EN 后仍留着「🌙 暗色」 */
-function themeText(){
-  var b=$("btnTheme"); if(!b) return;
-  b.textContent = lang==="en" ? (theme==="light"?"🌙 Dark":"☀ Light")
-                              : (theme==="light"?"🌙 暗色":"☀ 亮色");
+  if(!fav.length){$("spot").textContent=tr("noFav");return;}
+  const list=fav.map(function(k){const a=k.split("|"); return '「'+a[1]+'」';}).join(" · ");
+  $("spot").innerHTML=tr("favs")+"："+list;
 }
 function toggleTheme(){
   theme=theme==="light"?"dark":"light";
   document.body.setAttribute("data-theme",theme);
-  themeText();
+  $("btnTheme").textContent=theme==="light"?"🌙 暗色":"☀ 亮色";
   localStorage.setItem("feihua_theme",theme);
 }
-// 音效：全部用 WebAudio 现场合成，不依赖任何外部音频文件
+// 背景音乐（默认播放）
 let soundOn = true;
-let AC = null;
-function ac(){
-  if(!AC){
-    const C = window.AudioContext || window.webkitAudioContext;
-    if(!C) return null;
-    AC = new C();
-  }
-  if(AC.state === "suspended") AC.resume();
-  return AC;
-}
-// 一声短促的「拨弦」，音高按五声音阶排
-function pluck(step, gain){
-  if(!soundOn) return;
-  const a = ac(); if(!a) return;
-  const scale = [0, 2, 4, 7, 9, 12, 14, 16];
-  const f = 261.63 * Math.pow(2, scale[Math.max(0, Math.min(7, step))] / 12);
-  const t = a.currentTime;
-  const osc = a.createOscillator(), g = a.createGain();
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(f, t);
-  osc.frequency.exponentialRampToValueAtTime(f * 0.985, t + 0.5);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(gain || 0.16, t + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
-  osc.connect(g); g.connect(a.destination);
-  osc.start(t); osc.stop(t + 0.8);
-}
 function toggleSound(){
   soundOn = !soundOn;
+  const bgm = document.getElementById('bgm');
+  if(soundOn){ bgm.play().catch(()=>{}); }
+  else { bgm.pause(); }
   $("btnSound").className = soundOn ? 'on' : '';
-  if(soundOn) pluck(4);
 }
+(function(){
+  const bgm = document.getElementById('bgm');
+  if(!bgm) return;
+  bgm.volume = 0.25;
+  bgm.play().catch(()=>{});
+  $("btnSound").className = 'on';
+  document.addEventListener('pointerdown', function(){
+    if(soundOn && bgm.paused) bgm.play().catch(()=>{});
+  });
+})();
 function toggleLang(){
   lang=lang==="zh"?"en":"zh";
   localStorage.setItem("feihua_lang",lang);
@@ -789,35 +678,16 @@ function switchTab(k){
 }
 function applyLang(){
   $("subtitle").textContent=tr("subtitle");
-  // ── 对句面板：骨架文案跟随语言（诗句本身为中文原文，不翻译）──
-  if($("gTitle")) $("gTitle").textContent = lang==="en" ? "Feihua Ling · Match the line" : "飞花令 · 对句";
-  if($("gHint")) $("gHint").textContent = lang==="en"
-    ? "The keyword and verses are classical Chinese. Pick the line that originally follows the one shown. No timer, no penalty."
-    : "看清令字与上句，从四句中挑出原诗的下一句；不必计时，慢慢想。";
-  if($("gNew")) $("gNew").textContent = lang==="en" ? "New round" : "换一局";
-  if($("gNext")){
-    // 一局已结束（开过局、且 gCur 为空）→「再来一局」；否则→「下一句」
-    // 用 gPool 判「开过局」：gTotal 默认就是 10，光看它会在未开局时误判成已结算
-    var done = (gPool.length > 0 && gCur === null);
-    $("gNext").textContent = done ? (lang==="en" ? "New round" : "再来一局")
-                                  : (lang==="en" ? "Next" : "下一句");
-    if(done && typeof renderEnd==="function") renderEnd();   /* 结算页跟着语言重绘 */
-    else if(typeof drawFeed==="function") drawFeed();        /* 未结算：作答反馈跟着语言重绘 */
-  }
-  renderGLine(null);   /* null = 按状态推算：结算时取 gTotal，否则取 gIdx+1 */
-  if($("gScoreLine")) $("gScoreLine").innerHTML = lang==="en"
-    ? '<b id="gScore">'+gRight+'</b> matched'
-    : '已接 <b id="gScore">'+gRight+'</b> 句花令';
-  if($("spSkip")) $("spSkip").textContent = lang==="en" ? "Tap anywhere to continue" : "轻触任意处继续";
-  var mb=document.querySelectorAll(".mode");
-  if(mb[0]) mb[0].textContent = lang==="en" ? "📖 Read" : "📖 赏句";
-  if(mb[1]) mb[1].textContent = lang==="en" ? "🎋 Match" : "🎋 对句";
+  $("btnToday").textContent=tr("today");
   $("btnRand").textContent=tr("rand");
   $("btnFav").textContent=tr("fav");
   $("btnLang").textContent=lang==="en"?"中文":"EN";
-  $("btnSound").textContent=lang==="en"?"♪ SFX":"♪ 音效";
-  themeText();          /* 主题按钮：以前切语言不跟，EN 下仍写「🌙 暗色」 */
-  refreshSpot();        /* 赏句空态/收藏列表的提示语跟着语言 */
+  $("btnSound").textContent=lang==="en"?"♪ Music":"♪ 音乐";
+  $("mSave").textContent=tr("save");
+  $("cardDl").textContent=tr("dl");
+  $("cardTip").textContent=tr("tip");
+  syncStarBtn();
+  updateStats();
   $("sisterLabel").textContent=tr("sister");
   const tabs=document.querySelectorAll(".tab");
   tabs[0].textContent=tr("useTitle");
@@ -825,7 +695,7 @@ function applyLang(){
   tabs[2].textContent=tr("aboutTitle");
   if(cur){
     $("ptitle").textContent=tr("ptitle")+" · "+cur.ch;
-    $("phint").textContent=cur.poems.length+" "+(lang==="zh"?"句含「":"verses with \"")+cur.ch+(lang==="zh"?"」· 点诗句看全诗与解读":"\" · tap a verse for the full reading");
+    $("phint").textContent=cur.poems.length+" "+(lang==="zh"?"句含「":"verses with \"")+cur.ch+(lang==="zh"?"」的经典诗句":"\"");
   }else{
     $("ptitle").textContent=tr("ptitle");
     $("phint").textContent=tr("phint");
@@ -833,347 +703,169 @@ function applyLang(){
   const active=document.querySelector(".tab.on");
   if(active){switchTab(active.getAttribute("data-t"));}
 }
-/* ══════════════ 对句玩法 ══════════════ */
-var MODE = "read";
-var PAIRS = {};          // 令字 -> [{a:上句, b:下句, t:诗题, au:作者}]
-var NOPTS = 4;
-var gPool = [], gIdx = 0, gTotal = 10, gRight = 0, gCh = "花", gCur = null, gLocked = false;
-var gLog = [];          /* 本局每题：{a,b,pick,ok,t,au}，结算页拿它做回顾 */
-/* 作答反馈的状态：null=无 / {type:"swap"}换字提示 / {type:"ok"}答对 / {type:"no"}答错
-   以前是直接写死中文进 innerHTML，切语言不重绘，EN 下会露出「接得好 —— 出自…」 */
-var gFb = null;
+/* ============ v1.1.0 今日一令 · 已读进度 · 存成一张图 ============ */
+const TOTAL = FEIHUA.reduce(function(a,x){return a+x.poems.length;},0);
+let readSet = {};
+try{ (JSON.parse(localStorage.getItem("feihua_read")||"[]")||[]).forEach(function(k){readSet[k]=1;}); }catch(e){ readSet={}; }
+function markRead(k){ if(readSet[k]) return; readSet[k]=1; localStorage.setItem("feihua_read",JSON.stringify(Object.keys(readSet))); updateStats(); }
+function updateStats(){
+  const n=Object.keys(readSet).length;
+  $("statLine").innerHTML = (lang==="zh")
+    ? '已读 <b>'+n+'</b> / '+TOTAL+' 句 · 收藏 <b>'+fav.length+'</b> 句'
+    : 'Read <b>'+n+'</b> / '+TOTAL+' · Saved <b>'+fav.length+'</b>';
+  const d=new Date();
+  $("statDate").textContent = (lang==="zh")
+    ? (d.getMonth()+1)+" 月 "+d.getDate()+" 日"
+    : d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+}
+function syncStarBtn(){
+  if(!curPoem) return;
+  const on = fav.indexOf(cur.ch+"|"+curPoem.L)>=0;
+  $("mStar").textContent = on ? tr("starred") : tr("starIt");
+}
+function starCur(){
+  if(!curPoem) return;
+  const k=cur.ch+"|"+curPoem.L, i=fav.indexOf(k);
+  if(i>=0) fav.splice(i,1); else fav.push(k);
+  localStorage.setItem("feihua_fav",JSON.stringify(fav));
+  if(cur) renderList(cur);
+  syncStarBtn(); updateStats();
+}
+function dailyPick(){
+  const d=new Date();
+  const seed=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/86400000);
+  const g=FEIHUA[seed%FEIHUA.length];
+  select(g);
+  const p=g.poems[seed%g.poems.length];
+  $("spot").innerHTML=(lang==="en"?p.E:p.L)+'<span class="who">—— '+p.A+' '+p.T+'</span>';
+  markRead(g.ch+"|"+p.L);
+  openModal(p);
+}
 
-// 从完整诗文中切出「上句→下句」，只保留像样的对句
-/* 可出题的联：上句或下句含令字。行令规矩本来就只要求「接的那句含令字」，
-   只认上句会把 541 联砍到 166 联（31%）—— 愁 0 联、家 2 联，点下去只能静默换字。
-   放宽后 24 个字全部可玩，最少的「愁」也有 5 联。 */
-function playablePairs(ch){
-  var p = PAIRS[ch] || [], out = [], i;
-  for(i = 0; i < p.length; i++){
-    if(p[i].a.indexOf(ch) >= 0 || p[i].b.indexOf(ch) >= 0) out.push(p[i]);
+/* ---- 竖排诗句卡 ---- */
+function splitSegs(s){
+  return String(s).replace(/……/g,"…").split(/[，。；：、？！\s]+/).map(function(x){
+    return x.replace(/[，。；：、？！…“”‘’（）]/g,"");
+  }).filter(function(x){return x.length>0;});
+}
+const CARD_FONT='"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif';
+function cardPalette(){
+  return theme==="dark"
+    ? {bg:"#0e0e1c", ink:"#ece5d4", gold:"#e8c46a", line:"#4b4132", sub:"#9b9078", seal:"#8f2a2a", sealInk:"#fff3e2"}
+    : {bg:"#f7edd6", ink:"#33261a", gold:"#7a5c1e", line:"#c2a068", sub:"#8a744d", seal:"#9c2b2b", sealInk:"#fff6ea"};
+}
+function drawCard(p){
+  const W=1080,H=1440, T=cardPalette();
+  const c=document.createElement("canvas"); c.width=W; c.height=H;
+  const g=c.getContext("2d");
+  g.fillStyle=T.bg; g.fillRect(0,0,W,H);
+
+  // 纸面微噪点，避免大片死板
+  g.globalAlpha=.035;
+  for(let i=0;i<1600;i++){
+    g.fillStyle=(i%2)?"#000":"#fff";
+    g.fillRect(Math.random()*W, Math.random()*H, 2, 2);
   }
-  return out;
-}
-function playableCount(ch){ return playablePairs(ch).length; }
+  g.globalAlpha=1;
 
-function buildPairs(){
-  FEIHUA.forEach(function(item){
-    var ch = item.ch, arr = [], seen = {};
-    item.poems.forEach(function(p){
-      var F = String(p.F || "").replace(/……/g, "。");
-      F.split(/[。！？]/).forEach(function(sent){
-        var parts = sent.split(/[，；、]/).map(function(s){ return s.trim(); }).filter(Boolean);
-        if(parts.length < 2) return;
-        var a = parts[0], b = parts[1];
-        if(a.length < 5 || b.length < 5) return;
-        if(a.indexOf("…") >= 0 || b.indexOf("…") >= 0) return;
-        var k = a + ">" + b;
-        if(seen[k]) return;
-        seen[k] = 1;
-        arr.push({ a: a, b: b, t: p.T, au: p.A });
-      });
+  // 双线框
+  g.strokeStyle=T.line; g.lineWidth=2; g.strokeRect(40,40,W-80,H-80);
+  g.globalAlpha=.55; g.lineWidth=1; g.strokeRect(54,54,W-108,H-108); g.globalAlpha=1;
+
+  // 顶部标题
+  g.fillStyle=T.sub; g.textAlign="left"; g.textBaseline="alphabetic";
+  g.font='24px Georgia,"KaiTi",serif';
+  g.fillText("飞 花 令   ·   P E T A L   V E R S E", 90, 112);
+
+  // 右上朱印：令字
+  const sx=W-90-108, sy=84, ss=108;
+  g.fillStyle=T.seal;
+  g.beginPath(); g.rect(sx,sy,ss,ss); g.fill();
+  g.fillStyle=T.sealInk; g.textAlign="center"; g.textBaseline="middle";
+  g.font='700 68px '+CARD_FONT;
+  g.fillText(cur?cur.ch:"花", sx+ss/2, sy+ss/2+4);
+
+  // 竖排诗句
+  const bodyTop=290, bodyBottom=1225, bodyH=bodyBottom-bodyTop;
+  const segs=splitSegs(p.F);
+  function continuous(cap){
+    const pool=[];
+    segs.forEach(function(s){ Array.from(s).forEach(function(ch){ pool.push(ch); }); });
+    const out=[];
+    for(let i=0;i<pool.length;i+=cap) out.push(pool.slice(i,i+cap));
+    return out;
+  }
+  let size=86, lh=0, rowsUsed=1, cols=[], colW=0;
+  for(;;){
+    lh=Math.round(size*1.30);
+    const cap=Math.max(1,Math.floor(bodyH/lh));
+    const whole=[];
+    segs.forEach(function(s){
+      const ch=Array.from(s);
+      for(let i=0;i<ch.length;i+=cap) whole.push(ch.slice(i,i+cap));
     });
-    PAIRS[ch] = arr;
-  });
-  buildLenIndex();
-}
-
-/* 全局「按字数」索引：对句的四个选项必须同字数。
-   原先是按「字数差」排序取前 14，池子里同字数的句子不够就往下顺延，
-   于是 5 字句和 7 字句混进同一组选项 —— 数一下上句几个字就能挑出答案。
-   这里把全部下句连同出处按字数归档，保证同字数的干扰项够用。 */
-var BYLEN = {};
-function buildLenIndex(){
-  BYLEN = {};
-  Object.keys(PAIRS).forEach(function(ch){
-    PAIRS[ch].forEach(function(q){
-      var L = q.b.length;
-      if(!BYLEN[L]) BYLEN[L] = [];
-      BYLEN[L].push({ s: q.b, t: q.t });
-    });
-  });
-  Object.keys(BYLEN).forEach(function(L){
-    var seen = {}, out = [];
-    BYLEN[L].forEach(function(o){ if(!seen[o.s]){ seen[o.s] = 1; out.push(o); } });
-    BYLEN[L] = out;
-  });
-}
-
-/* 取干扰项，分层优先：
-   ① 同令字池 + 同字数 + 同样「含不含令字」
-   ② 全库 + 同字数 + 同样含字状态（否则「只有正解带令字」会变成新线索）
-   ③ 全库 + 同字数
-   ④ 全库 + 差一个字（正解是 6/8/9 字的词句时，同字数句子凑不够 3 句）
-   ⑤ 同令字池兜底
-   每一层都排除「与正解同出于一首诗」的句子，免得同篇上下文直接泄底。 */
-function pickFakes(p, ch, need){
-  var want = p.b.length, has = p.b.indexOf(ch) >= 0;
-  function ok(o){ return o && o.s !== p.b && o.t !== p.t; }
-  function sameHas(list){ return list.filter(function(o){ return ok(o) && (o.s.indexOf(ch) >= 0) === has; }); }
-  var pool = (PAIRS[ch] || []).map(function(x){ return { s: x.b, t: x.t }; });
-  var near = (BYLEN[want - 1] || []).concat(BYLEN[want + 1] || []);
-  var tiers = [
-    sameHas(pool.filter(function(o){ return o.s.length === want; })),
-    sameHas(BYLEN[want] || []),
-    (BYLEN[want] || []).filter(ok),
-    sameHas(near),
-    pool.filter(ok)
-  ];
-  var seen = {}, out = [];
-  seen[p.b] = 1;
-  for(var t = 0; t < tiers.length && out.length < need * 3; t++){
-    var list = shuffle(tiers[t].slice());
-    for(var i = 0; i < list.length && out.length < need * 3; i++){
-      var s = list[i].s;
-      if(!s || seen[s]) continue;
-      seen[s] = 1;
-      out.push(s);
+    // 短诗保持「一句一列」；句数太多排不下时改连排（像刻本正文那样）
+    cols = whole.length<=11 ? whole : continuous(cap);
+    colW=Math.round(size*1.45);
+    rowsUsed=cols.reduce(function(m,c){return Math.max(m,c.length);},1);
+    if(cols.length*colW <= 846 || size<=38) break;
+    size-=2;
+  }
+  g.textAlign="center"; g.textBaseline="middle";
+  g.font=size+'px '+CARD_FONT;
+  g.fillStyle=T.ink;
+  const rightX=W-96-Math.round(colW/2);
+  const y0=bodyTop+(bodyH-rowsUsed*lh)/2;
+  // 先画抄诗纸竖线（与文字同高）
+  if(cols.length>1){
+    g.strokeStyle=T.line; g.globalAlpha=.20; g.lineWidth=1;
+    for(let i=1;i<cols.length;i++){
+      const x=rightX-i*colW+Math.round(colW/2);
+      if(x<100) break;
+      g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0+rowsUsed*lh); g.stroke();
     }
+    g.globalAlpha=1;
   }
-  /* 绝对兜底：词句太少（6/8/9 字）时全库乱取，保证永远是四个选项 */
-  if(out.length < need){
-    Object.keys(PAIRS).forEach(function(k){
-      PAIRS[k].forEach(function(q){
-        if(out.length < need && q.b !== p.b && !seen[q.b]){ seen[q.b] = 1; out.push(q.b); }
-      });
-    });
-  }
-  return shuffle(out).slice(0, need);
-}
-
-function shuffle(a){
-  for(var i = a.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
-  }
-  return a;
-}
-
-function esc(s){
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function switchMode(m){
-  MODE = m;
-  document.body.setAttribute("data-mode", m);
-  renderChips();
-  var btns = document.querySelectorAll(".mode");
-  for(var i = 0; i < btns.length; i++){
-    btns[i].className = "mode" + (btns[i].getAttribute("data-m") === m ? " on" : "");
-  }
-  $("paneRead").style.display = (m === "read") ? "" : "none";
-  $("panePlay").style.display = (m === "play") ? "" : "none";
-  if(m === "play" && !gCur) startGame();
-}
-
-function startGame(ch){
-  var chs = FEIHUA.map(function(x){ return x.ch; });
-  /* 24 个令字全部可玩，不再「灰掉 + 静默换字」：点了愁就是愁 */
-  if(!ch || !PAIRS[ch] || !playableCount(ch)) ch = chs[Math.floor(Math.random() * chs.length)];
-  var all = playablePairs(ch);
-  if(!all.length){ return; }
-  /* 「上句带令字」的标准题排前面，只有下句带的补在后面：
-     前者题干自己点题，后者靠「接句必须含令字」这条规矩也答得对 */
-  var std = all.filter(function(x){ return x.a.indexOf(ch) >= 0; });
-  var rest = all.filter(function(x){ return x.a.indexOf(ch) < 0; });
-  var pool = shuffle(std).concat(shuffle(rest));
-  gCh = ch;
-  gPool = pool;
-  gTotal = Math.min(10, pool.length);
-  gIdx = 0; gRight = 0; gCur = null; gLocked = false; gLog = [];
-  $("gCh").textContent = ch;
-  $("gTot").textContent = gTotal;
-  $("gNext").textContent = (lang==="en" ? "Next" : "下一句");
-  $("gNext").onclick = function(){ nextTurn(); };
-  renderTurn();
-  switchMode("play");
-}
-
-/* 把 gFb 渲染成当前语言的那句话。renderTurn / answer / startGame / applyLang 都走这里，
-   所以切语言时这句反馈跟着变，不会停在生成时的语言 */
-function drawFeed(){
-  var el = $("gFeed");
-  if(!el) return;
-  var en = (lang === "en"), f = gFb;
-  if(!f){ el.innerHTML = ""; return; }
-  if(f.type === "swap"){
-    el.innerHTML = en
-      ? "Not enough matching lines for \u201c" + esc(f.from) + "\u201d yet — starting with \u201c" + esc(f.to) + "\u201d instead."
-      : "「" + esc(f.from) + "」可用的对句还不够，先拿「" + esc(f.to) + "」开一局。";
-    return;
-  }
-  if(!gCur){ el.innerHTML = ""; return; }
-  if(f.type === "ok"){
-    el.innerHTML = en
-      ? "Well matched \u2014 from " + esc(gCur.au) + ", \u201c" + esc(gCur.t) + "\u201d"
-      : "接得好 —— 出自 " + esc(gCur.au) + "《" + esc(gCur.t) + "》";
-  }else{
-    el.innerHTML = en
-      ? "The original line is \u201c<b>" + esc(gCur.b) + "</b>\u201d \u2014 " + esc(gCur.au) + ", \u201c" + esc(gCur.t) + "\u201d"
-      : "原句是「<b>" + esc(gCur.b) + "</b>」—— " + esc(gCur.au) + "《" + esc(gCur.t) + "》";
-  }
-}
-
-function renderTurn(){
-  gLocked = false;
-  var p = gPool[gIdx];
-  gCur = p;
-  $("gProg").textContent = gIdx + 1;
-  $("gScore").textContent = gRight;
-  gFb = null;
-  drawFeed();
-  $("gNext").disabled = true;
-
-  // 上句：把令字标出来
-  var up = esc(p.a);
-  if(up.indexOf(gCh) >= 0) up = up.split(gCh).join("<em>" + gCh + "</em>");
-  $("gUp").innerHTML = up;
-
-  // 干扰项：与正解同字数，堵掉「数上句字数选答案」
-  var opts = [{ txt: p.b, ok: true }], used = {};
-  used[p.b] = 1;
-  var cand = pickFakes(p, gCh, NOPTS - 1);
-  for(var i = 0; i < cand.length && opts.length < NOPTS; i++){
-    if(used[cand[i]]) continue;
-    used[cand[i]] = 1;
-    opts.push({ txt: cand[i], ok: false });
-  }
-
-  shuffle(opts);
-  var box = $("gOpts");
-  box.innerHTML = "";
-  opts.forEach(function(o){
-    var b = document.createElement("button");
-    b.className = "gopt";
-    b.type = "button";
-    b.textContent = o.txt;
-    b.onclick = function(){ answer(b, o.ok); };
-    box.appendChild(b);
+  cols.forEach(function(col,i){
+    const x=rightX-i*colW;
+    if(x<100) return;
+    for(let j=0;j<col.length;j++) g.fillText(col[j], x, y0+lh/2+j*lh);
   });
-}
 
-function answer(btn, ok){
-  if(gLocked) return;
-  gLocked = true;
-  var btns = document.querySelectorAll("#gOpts .gopt");
-  for(var i = 0; i < btns.length; i++){
-    btns[i].disabled = true;
-    if(btns[i].textContent === gCur.b) btns[i].className = "gopt ok";
-  }
-  /* 记下这一题，结算时用得上：答错的那句出处本来就该留下 */
-  gLog.push({ a: gCur.a, b: gCur.b, pick: btn.textContent, ok: ok, t: gCur.t, au: gCur.au });
-  if(ok){
-    gRight++;
-    $("gScore").textContent = gRight;
-    gFb = { type: "ok" };
-    drawFeed();
-    pluck(5 + Math.min(2, gRight % 3), 0.15);
-  }else{
-    btn.className = "gopt no";
-    gFb = { type: "no" };
-    drawFeed();
-    pluck(0, 0.13);
-  }
-  $("gNext").disabled = false;
-  try{ $("gNext").focus({ preventScroll: true }); }catch(e){}
+  // 左侧落款（横排）
+  g.textAlign="left"; g.textBaseline="alphabetic";
+  g.fillStyle=T.ink; g.font='34px '+CARD_FONT;
+  g.fillText(p.A+"《"+p.T+"》", 92, 1290);
+  g.fillStyle=T.sub; g.font='22px Georgia,"KaiTi",serif';
+  const d=new Date();
+  g.fillText("飞花令 PetalVerse · "+(d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate()), 92, 1332);
+  g.textAlign="right";
+  g.fillStyle=T.gold; g.font='26px '+CARD_FONT;
+  g.fillText("永远的兰兰", W-92, 1290);
+  return c;
 }
-
-function nextTurn(){
-  gIdx++;
-  if(gIdx >= gTotal){ endGame(); return; }
-  renderTurn();
+let cardData=null, cardName="";
+function saveCard(){
+  if(!curPoem) return;
+  const c=drawCard(curPoem);
+  cardData=c.toDataURL("image/png");
+  cardName="飞花令-"+String(curPoem.L).slice(0,10).replace(/[\\/:*?"<>|]/g,"")+".png";
+  $("cardImg").src=cardData;
+  $("cardWrap").classList.add("show");
 }
-
-/* 结算面板改成「按当前局面重绘」：切语言时也走这里，否则那段文本会停在生成时的语言 */
-/* 计分行：结算时 gIdx 已等于 gTotal（nextTurn 先 ++ 再判 >= 才 endGame），
-   直接 gIdx+1 会写成「第 7 句 / 共 6 句」，而且这行在结算页一直可见，切一次语言就不复原 */
-function renderGLine(shown){
-  var gl=$("gLine"); if(!gl) return;
-  /* 未开局时 gPool 为空 → 落到 gIdx+1，即「第 1 句 / 共 10 句」这个初始态；
-     以前只看 gTotal（默认 10）和 gCur（默认 null）就当成已结算，会在隐藏面板里写「第 10 句」 */
-  if(shown == null) shown = (gPool.length > 0 && gCur === null) ? gTotal : gIdx + 1;
-  gl.innerHTML = lang==="en"
-    ? 'Q <b id="gProg">'+shown+'</b> / <b id="gTot">'+gTotal+'</b>'
-    : '第 <b id="gProg">'+shown+'</b> 句 / 共 <b id="gTot">'+gTotal+'</b> 句';
+function downloadCard(){
+  if(!cardData) return;
+  const a=document.createElement("a");
+  a.href=cardData; a.download=cardName;
+  document.body.appendChild(a); a.click(); a.remove();
 }
-function renderEnd(){
-  renderGLine(gTotal);   /* 进结算那一刻就写对，不等切语言才修 */
-  var en = (lang === "en");
-  gFb = null;
-  var rate = gTotal ? gRight / gTotal : 0, cmt;
-  if(gRight === gTotal && gTotal >= 4) cmt = en ? "A clean sweep \u2014 the toastmaster bows to you." : "全中，可为诗社祭酒。";
-  else if(rate >= 0.8) cmt = en ? "Well read; the toastmaster nods." : "腹有诗书，令官颔首。";
-  else if(rate >= 0.5) cmt = en ? "Half the wall \u2014 a few more poems will do." : "已得半壁，不妨再温几首。";
-  else cmt = en ? "A cup poured for you \u2014 read a few in Read, then come back." : "令官斟酒一杯 —— 先去「赏句」读几首，再来接。";
-  $("gUp").innerHTML = '<div class="gend"><div class="big">' + gRight + " / " + gTotal + "</div>" +
-    '<div class="cmt">' + esc(cmt) + "</div>" +
-    '<div class="sig">' + (en ? "Keyword \u201c" + esc(gCh) + "\u201d \u00b7 Lanlan Eternal" : "令字「" + esc(gCh) + "」\u00b7 永远的兰兰") + "</div></div>";
-  $("gOpts").innerHTML = reviewHTML(en);
-  var rvs = document.querySelectorAll("#gOpts .rv");
-  for(var k = 0; k < rvs.length; k++){
-    rvs[k].onclick = (function(n){ return function(){
-      var p = findPoem(gLog[n].t, gLog[n].au); if(p) openModal(p);
-    }; })(k);
-  }
-  $("gFeed").innerHTML = en
-    ? "Tap New round for another keyword, or pick any keyword above."
-    : "点「再来一局」换一个令字，或点上方任一令字指定开局。";
-  $("gNext").textContent = en ? "New round" : "再来一局";
-}
-
-/* 本局回顾：gPool 里这十句的数据一直都在，以前一句都不展示，
-   打完只剩一个分数 —— 飞花令的收获恰恰在「我刚才错的那句出自哪里」 */
-function reviewHTML(en){
-  if(!gLog || !gLog.length) return "";
-  var h = '<div class="rvwrap"><div class="rvhd"><span>' + (en ? "THIS ROUND" : "本局回顾")
-        + '</span><span class="rvsub">' + (en ? "tap a line for the poem" : "点一行看原诗") + '</span></div>';
-  for(var i = 0; i < gLog.length; i++){
-    var r = gLog[i];
-    h += '<div class="rv ' + (r.ok ? "ok" : "no") + '">'
-       + '<div class="rvx"><span class="n">' + (i + 1) + '</span>' + esc(r.a) + '</div>'
-       + (r.ok
-          ? '<div class="rvy"><b>✓ ' + esc(r.b) + '</b></div>'
-          : '<div class="rvy">' + (en ? "you: " : "你选 ") + '<s>' + esc(r.pick) + '</s>'
-            + ' → ' + (en ? "answer: " : "正解 ") + '<b>' + esc(r.b) + '</b></div>')
-       + '<div class="rvsr">' + esc(r.au) + '《' + esc(r.t) + '》</div></div>';
-  }
-  return h + '</div>';
-}
-function findPoem(t, au){
-  for(var i = 0; i < FEIHUA.length; i++){
-    var ps = FEIHUA[i].poems;
-    for(var j = 0; j < ps.length; j++){
-      if(ps[j].T === t && ps[j].A === au) return ps[j];
-    }
-  }
-  return null;
-}
-function findPoemByLine(ch, L){
-  for(var i = 0; i < FEIHUA.length; i++){
-    if(FEIHUA[i].ch !== ch) continue;
-    var ps = FEIHUA[i].poems;
-    for(var j = 0; j < ps.length; j++){ if(ps[j].L === L) return ps[j]; }
-  }
-  return null;
-}
-
-function endGame(){
-  gCur = null;
-  $("gNext").disabled = false;
-  $("gNext").onclick = function(){ startGame(); };
-  renderEnd();
-  pluck(7, 0.16);
-}
+function closeCard(){ $("cardWrap").classList.remove("show"); }
 
 function init(){
   document.body.setAttribute("data-theme",theme);
-  themeText();
-  buildPairs();
+  $("btnTheme").textContent=theme==="light"?"🌙 暗色":"☀ 亮色";
   applyLang();
   renderChips();
-  if(!/[?&]m=play/.test(location.search) && FEIHUA[0]) select(FEIHUA[0]);
-  var sp=document.getElementById("splash");
-  if(sp){ sp.onclick=function(){ sp.style.display="none"; }; setTimeout(function(){ if(sp) sp.style.display="none"; },2300); }
-  if(/[?&]m=play/.test(location.search)) switchMode("play");
 }
 init();
 </script>
